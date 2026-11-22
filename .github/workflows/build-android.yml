@@ -23,8 +23,22 @@ jobs:
 
       - name: Prepare project
         run: |
-          unzip -q qinghe_savings.zip -d source
-          ls -la source/qinghe_savings
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+
+          target_root = Path("source")
+          with ZipFile("qinghe_savings.zip") as archive:
+              for member in archive.infolist():
+                  relative = member.filename.replace(chr(92), "/")
+                  target = target_root / relative
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with archive.open(member) as src, target.open("wb") as dst:
+                      shutil.copyfileobj(src, dst)
+          PY
+          test -f source/qinghe_savings/buildozer.spec
+          find source/qinghe_savings -maxdepth 2 -type f | head -30
 
       - name: Install system dependencies
         run: |
