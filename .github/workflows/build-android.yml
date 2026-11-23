@@ -37,6 +37,8 @@ jobs:
                   with archive.open(member) as src, target.open("wb") as dst:
                       shutil.copyfileobj(src, dst)
           PY
+          sed -i 's|requirements = python3,kivy==2.3.2|requirements = python3,kivy==2.3.2,charset-normalizer==3.4.3|' source/qinghe_savings/buildozer.spec
+          grep '^requirements' source/qinghe_savings/buildozer.spec
           test -f source/qinghe_savings/buildozer.spec
           find source/qinghe_savings -maxdepth 2 -type f | head -30
 
