@@ -15,7 +15,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download 45091399406 --repo "$GITHUB_REPOSITORY" --name qinghe-savings-debug-apk --dir dist
+          gh run download 45097522333 --repo "$GITHUB_REPOSITORY" --name qinghe-savings-debug-apk --dir dist
           ls -lh dist
 
       - name: Upload APK to release
