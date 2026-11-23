@@ -37,12 +37,8 @@ jobs:
                   with archive.open(member) as src, target.open("wb") as dst:
                       shutil.copyfileobj(src, dst)
           PY
-          sed -i 's/^requirements = .*/requirements = python3,kivy==2.3.2/' source/qinghe_savings/buildozer.spec
-          sed -i 's/^android.api = .*/android.api = 33/' source/qinghe_savings/buildozer.spec
-          sed -i 's/^android.build_tools = .*/android.build_tools = 33.0.2/' source/qinghe_savings/buildozer.spec
-          sed -i 's/^android.minapi = .*/android.minapi = 24\nandroid.ndk = 25b\np4a.branch = v2024.01.21/' source/qinghe_savings/buildozer.spec
-          sed -i 's/^android.archs = .*/android.archs = arm64-v8a/' source/qinghe_savings/buildozer.spec
           grep -E '^(requirements|android.api|android.build_tools|android.minapi|android.ndk|android.archs|p4a.branch)' source/qinghe_savings/buildozer.spec
+          test -f source/qinghe_savings/buildozer.spec
 
       - name: Install system dependencies
         run: |
